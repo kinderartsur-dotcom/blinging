@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function roomMember(roomId) {
+      return signedIn() &&
+        request.auth.uid in get(/databases/$(database)/documents/rooms/$(roomId)).data.members;
+    }
+
+    match /publicProfiles/{uid} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+    match /privateProfiles/{uid} {
+      allow read, write: if false;
+    }
+    match /usernames/{username} {
+      allow read, write: if false;
+    }
+    match /rooms/{roomId} {
+      allow read: if signedIn() && request.auth.uid in resource.data.members;
+      allow write: if false;
+      match /messages/{messageId} {
+        allow read: if roomMember(roomId);
+        allow write: if false;
+      }
+    }
+    match /invites/{token} {
+      allow read, write: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
