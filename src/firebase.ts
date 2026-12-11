@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { FirebaseApp, getApp, getApps, initializeApp } from "firebase/app";
-import { Auth, getAuth, getReactNativePersistence, initializeAuth } from "firebase/auth";
+// @ts-ignore Firebase 12 exposes this React Native runtime helper; some type bundles omit its declaration.\nimport { Auth, getAuth, getReactNativePersistence, initializeAuth } from "firebase/auth";
 import { Firestore, getFirestore } from "firebase/firestore";
 
 const config = {
