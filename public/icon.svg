@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+ <rect width="512" height="512" rx="112" fill="#062d1d"/>
+ <g transform="translate(256 256) rotate(-18)">
+  <path d="M-176 8 0-110 176 8 0 112Z" fill="#f7f8f7"/>
+  <path d="M0-110 0 112 176 8Z" fill="#d9dddc"/>
+  <path d="M-176 8 0 8 0 112Z" fill="#fff"/>
+  <path d="M0 8 176 8 0 112Z" fill="#c5ccca"/>
+  <path d="M-176 8 0-110 0 8Z" fill="#fff"/>
+ </g>
+</svg>
