@@ -1,14 +1,7 @@
 {
-  "name": "blinging",
-  "private": true,
-  "version": "1.0.0",
-  "description": "Blinging PWA messenger",
-  "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "devDependencies": {
-    "vite": "^6.4.1"
-  }
+  "name":"blinging","version":"0.1.0","private":true,
+  "main":"node_modules/expo/AppEntry.js",
+  "scripts":{"start":"expo start","android":"expo start --android","ios":"expo start --ios","typecheck":"tsc --noEmit"},
+  "dependencies":{"expo":"~54.0.0","expo-status-bar":"~3.0.9","react":"19.1.0","react-native":"0.81.5","react-native-svg":"15.12.1"},
+  "devDependencies":{"@types/react":"~19.1.10","typescript":"~5.9.2"}
 }
