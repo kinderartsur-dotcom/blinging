@@ -99,7 +99,7 @@ export default function App() {
           if (nameSnap.exists()) throw new Error("Цей @username вже зайнятий.");
           tx.set(nameRef, { uid: credential.user.uid });
           tx.set(doc(db, "users", credential.user.uid), {
-            uid: credential.user.uid, email: email.trim().toLowerCase(),
+            uid: credential.user.uid,
             displayName: displayName.trim(), username: cleanUsername, createdAt: serverTimestamp()
           });
         });
