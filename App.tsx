@@ -3,7 +3,7 @@ import { SafeAreaView, View, Text, TextInput, Pressable, ScrollView, StatusBar }
 import Svg, { Path } from "react-native-svg";
 
 const C = { bg: "#071A17", panel: "#102923", panel2: "#15362E", white: "#F4F7F5", muted: "#9CB3AA", line: "#25483E", green: "#0A5B48" };
-type Tab = "Чати" | "Стрічка" | "Пошук" | "Профіль";
+type Tab = "Чати" | "Дзвінки" | "Стрічка" | "Пошук" | "Профіль";
 
 function Boat({ size = 42 }: { size?: number }) {
   return <Svg width={size} height={size} viewBox="0 0 64 64">
@@ -31,7 +31,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>("Чати");
   const [mode, setMode] = useState<"Вхід" | "Реєстрація">("Вхід");
   const [query, setQuery] = useState("");
-  const tabs: Tab[] = ["Чати", "Стрічка", "Пошук", "Профіль"];
+  const tabs: Tab[] = ["Чати", "Дзвінки", "Стрічка", "Пошук", "Профіль"];
   const card = (title: string, sub: string, letter: string) => <View key={title} style={{ backgroundColor: C.panel, padding: 16, borderRadius: 17, marginBottom: 10, flexDirection: "row", alignItems: "center", gap: 13 }}>
     <View style={{ width: 48, height: 48, borderRadius: 16, backgroundColor: C.panel2, alignItems: "center", justifyContent: "center" }}><Text style={{ color: C.white, fontWeight: "800", fontSize: 18 }}>{letter}</Text></View>
     <View style={{ flex: 1 }}><Text style={{ color: C.white, fontSize: 16, fontWeight: "700" }}>{title}</Text><Text style={{ color: C.muted, marginTop: 4 }}>{sub}</Text></View>
@@ -59,12 +59,13 @@ export default function App() {
       <ScrollView contentContainerStyle={{ padding: 20, paddingBottom: 30 }}>
         <Header title={tab === "Чати" ? "Повідомлення" : tab} />
         {tab === "Чати" && card("Blinging", "Тут з’являться твої приватні чати", "B")}
+        {tab === "Дзвінки" && <><Text style={{ color: C.white, fontSize: 20, fontWeight: "800", marginBottom: 12 }}>Дзвінки</Text><View style={{ backgroundColor: C.panel, borderRadius: 18, padding: 18, marginBottom: 12 }}><Text style={{ color: C.white, fontSize: 17, fontWeight: "700" }}>Голосові та відеодзвінки</Text><Text style={{ color: C.muted, marginTop: 8, lineHeight: 20 }}>Тут буде історія дзвінків, вхідні виклики та кнопки для голосового або відеозв’язку.</Text></View><Text style={{ color: C.muted, textAlign: "center", marginTop: 24 }}>Поки що дзвінків немає</Text><Text style={{ color: C.muted, fontSize: 12, textAlign: "center", marginTop: 8 }}>Підключення дзвінків через інтернет — наступний технічний етап.</Text></>}
         {tab === "Стрічка" && <>{card("Стрічка", "Публікації та короткі відео", "▶")}<Text style={{ color: C.muted }}>Стрічка готується.</Text></>}
         {tab === "Пошук" && <><Text style={{ color: C.white, fontSize: 20, fontWeight: "800", marginBottom: 12 }}>Знайти людину</Text><TextInput value={query} onChangeText={setQuery} placeholder="Введи номер телефону" placeholderTextColor={C.muted} keyboardType="phone-pad" style={{ backgroundColor: C.panel, borderColor: C.line, borderWidth: 1, borderRadius: 14, padding: 15, color: C.white }} /><Text style={{ color: C.muted, fontSize: 12, marginTop: 12 }}>Пошук працюватиме лише для користувачів, які його дозволили.</Text></>}
         {tab === "Профіль" && <><View style={{ alignItems: "center", padding: 26, backgroundColor: C.panel, borderRadius: 20 }}><View style={{ width: 78, height: 78, borderRadius: 26, backgroundColor: C.panel2, alignItems: "center", justifyContent: "center" }}><Text style={{ fontSize: 30, color: C.white }}>?</Text></View><Text style={{ color: C.white, fontWeight: "800", fontSize: 20, marginTop: 12 }}>Твій профіль</Text><Text style={{ color: C.muted, marginTop: 5 }}>@username</Text></View><Button title="Налаштування профілю" secondary onPress={() => {}} /><Button title="Вийти" secondary onPress={() => setSigned(false)} /></>}
       </ScrollView>
       <View style={{ flexDirection: "row", paddingHorizontal: 8, paddingTop: 10, paddingBottom: 12, borderTopWidth: 1, borderColor: C.line, backgroundColor: C.bg }}>
-        {tabs.map(t => <Pressable key={t} onPress={() => setTab(t)} style={{ flex: 1, alignItems: "center", paddingVertical: 8 }}><Text style={{ fontSize: 19, color: tab === t ? C.white : C.muted }}>{t === "Чати" ? "▤" : t === "Стрічка" ? "◉" : t === "Пошук" ? "⌕" : "●"}</Text><Text style={{ fontSize: 11, color: tab === t ? C.white : C.muted, marginTop: 4, fontWeight: tab === t ? "800" : "500" }}>{t}</Text></Pressable>)}
+        {tabs.map(t => <Pressable key={t} onPress={() => setTab(t)} style={{ flex: 1, alignItems: "center", paddingVertical: 8 }}><Text style={{ fontSize: 19, color: tab === t ? C.white : C.muted }}>{t === "Чати" ? "▤" : t === "Дзвінки" ? "☎" : t === "Стрічка" ? "◉" : t === "Пошук" ? "⌕" : "●"}</Text><Text style={{ fontSize: 11, color: tab === t ? C.white : C.muted, marginTop: 4, fontWeight: tab === t ? "800" : "500" }}>{t}</Text></Pressable>)}
       </View>
     </>}
   </SafeAreaView>;
