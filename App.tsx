@@ -51,7 +51,7 @@ export default function App() {
         </View>
         <Field placeholder="Номер телефону або email" />
         <Field placeholder="Пароль" secure />
-        <Button title={mode === "Вхід" ? "Увійти" : "Створити акаунт"} onPress={() => {}} />
+        <Button title={mode === "Вхід" ? "Увійти" : "Створити акаунт"} onPress={() => setSigned(true)} />
         <Button title="Продовжити з Google" secondary onPress={() => {}} />
         <Text style={{ color: C.muted, fontSize: 11, lineHeight: 17, marginTop: 16, textAlign: "center" }}>Демонстраційний екран. Реальну авторизацію підключимо окремим етапом.</Text>
       </View>
