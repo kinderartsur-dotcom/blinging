@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { SafeAreaView, View, Text, TextInput, Pressable, ScrollView, StatusBar, KeyboardAvoidingView, Platform, ActivityIndicator } from "react-native";
 import Svg, { Path } from "react-native-svg";
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -60,6 +60,7 @@ export default function App() {
   const [chats, setChats] = useState<ChatItem[]>([]);
   const [activeChat, setActiveChat] = useState<ChatItem | null>(null);
   const [messages, setMessages] = useState<MessageItem[]>([]);
+  const messagesScrollRef = useRef<ScrollView>(null);
   const [draft, setDraft] = useState("");
   const [searchName, setSearchName] = useState("");
   const [foundName, setFoundName] = useState("");
@@ -217,7 +218,7 @@ export default function App() {
     {!API_URL ? <ScrollView contentContainerStyle={{ padding:24, flexGrow:1, justifyContent:"center" }}>
       <View style={{ alignItems:"center", marginBottom:25 }}><View style={{ width:94,height:94,borderRadius:30,backgroundColor:C.green,alignItems:"center",justifyContent:"center" }}><Boat size={70}/></View><Text style={{ color:C.white,fontSize:34,fontWeight:"900",marginTop:16 }}>Blinging</Text></View>
       <View style={{ backgroundColor:C.panel,padding:20,borderRadius:20 }}><Text style={{ color:C.white,fontSize:18,fontWeight:"800" }}>Не задано адресу сервера</Text><Text style={{ color:C.muted,lineHeight:21,marginTop:10 }}>Створи файл .env у корені проєкту та додай адресу API у змінну EXPO_PUBLIC_API_URL. Для локального тесту використовуй адресу Raspberry Pi, доступну з цієї мережі.</Text></View>
-    </ScrollView> : !user ? <KeyboardAvoidingView style={{ flex:1 }} behavior={Platform.OS==="ios"?"padding":undefined}><ScrollView contentContainerStyle={{ padding:24,paddingTop:42,flexGrow:1,justifyContent:"center" }}>
+    </ScrollView> : !user ? <KeyboardAvoidingView style={{ flex:1 }} behavior={Platform.OS==="ios"?"padding":"height"}><ScrollView contentContainerStyle={{ padding:24,paddingTop:42,flexGrow:1,justifyContent:"center" }}>
       <View style={{ alignItems:"center",marginBottom:26 }}><View style={{ width:86,height:86,borderRadius:28,backgroundColor:C.green,alignItems:"center",justifyContent:"center" }}><Boat size={64}/></View><Text style={{ color:C.white,fontSize:34,fontWeight:"900",marginTop:14 }}>Blinging</Text><Text style={{ color:C.muted,marginTop:7 }}>Тестова версія для твоєї команди</Text></View>
       <View style={{ backgroundColor:C.panel,padding:18,borderRadius:20 }}>
         <View style={{ flexDirection:"row",gap:8 }}>{(["Вхід","Реєстрація"] as const).map(x=><Pressable key={x} onPress={()=>{setMode(x);setError("");}} style={{ flex:1,padding:12,borderRadius:12,backgroundColor:mode===x?C.green:"transparent",alignItems:"center" }}><Text style={{ color:C.white,fontWeight:"800" }}>{x}</Text></Pressable>)}</View>
@@ -229,7 +230,7 @@ export default function App() {
       </View>
       {!!error && <Text style={{ color:"#FF9C9C",marginTop:14,textAlign:"center" }}>{error}</Text>}
     </ScrollView></KeyboardAvoidingView> : <KeyboardAvoidingView style={{ flex:1 }} behavior={Platform.OS==="ios"?"padding":undefined}>
-      <ScrollView contentContainerStyle={{ padding:18,paddingBottom:24 }} keyboardShouldPersistTaps="handled">
+      <ScrollView ref={messagesScrollRef} style={{ flex:1 }} contentContainerStyle={{ padding:18,paddingBottom:24, flexGrow:1 }} keyboardShouldPersistTaps="handled" onContentSizeChange={() => { if (activeChat) messagesScrollRef.current?.scrollToEnd({ animated:true }); }}>
         {activeChat ? <>
           <Header title={otherName(activeChat)} back={()=>setActiveChat(null)}/>
           <Text style={{ color:C.muted,marginBottom:14,fontSize:12 }}>Приватний чат · Blinging</Text>
