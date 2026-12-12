@@ -1,1 +1,21 @@
-{"expo":{"name":"Blinging","slug":"blinging","version":"0.1.0","orientation":"portrait","userInterfaceStyle":"dark","scheme":"blinging","android":{"package":"com.kinderartsur.blinging","adaptiveIcon":{"backgroundColor":"#063D32"}},"ios":{"bundleIdentifier":"com.kinderartsur.blinging","supportsTablet":true}}}
+{
+  "expo": {
+    "name": "Blinging",
+    "slug": "blinging",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "blinging",
+    "android": {
+      "package": "com.kinderartsur.blinging",
+      "adaptiveIcon": {
+        "backgroundColor": "#063D32"
+      },
+      "softwareKeyboardLayoutMode": "resize"
+    },
+    "ios": {
+      "bundleIdentifier": "com.kinderartsur.blinging",
+      "supportsTablet": true
+    }
+  }
+}
