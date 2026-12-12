@@ -42,13 +42,13 @@ jobs:
           EXPO_PUBLIC_API_URL: ${{ secrets.EXPO_PUBLIC_API_URL }}
         run: npx expo prebuild --platform android --non-interactive
 
-      - name: Build release APK
+      - name: Build test APK
         working-directory: android
-        run: ./gradlew assembleRelease
+        run: ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: blinging-android-apk
-          path: android/app/build/outputs/apk/release/app-release.apk
+          name: blinging-android-test-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
