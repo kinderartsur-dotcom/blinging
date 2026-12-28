@@ -1,27 +1,47 @@
 name: Blinging Android unconfigured build check
 on:
   workflow_dispatch:
+  push:
+    branches: [ci/blinging-family-buildcheck-20261229]
+    paths:
+      - .github/workflows/android-apk.yml
+      - package-lock.json
 permissions:
   contents: read
 jobs:
   build-check:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      EXPO_NO_DOTENV: '1'
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
       - name: Install dependencies
         run: npm ci
+      - name: Check TypeScript
+        run: npm run typecheck
       - name: Generate Android project without Firebase configuration
-        run: npx expo prebuild --platform android --non-interactive
-      - name: Assemble unconfigured APK
+        run: npx expo prebuild --platform android --non-interactive --no-install
+      - name: Assemble unconfigured APK (NOT FOR TESTERS)
         working-directory: android
-        run: ./gradlew assembleRelease
+        env:
+          NODE_ENV: production
+        run: |
+          free -h
+          java -version
+          # Override the generated 512 MiB metaspace limit for lint and Kotlin.
+          ./gradlew --no-daemon --no-parallel --max-workers=2 --stacktrace \
+            "-Dorg.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1536m -Dfile.encoding=UTF-8" \
+            assembleRelease
       - uses: actions/upload-artifact@v4
         with:
           name: blinging-unconfigured-build-check-not-for-testers
