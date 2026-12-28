@@ -10,12 +10,50 @@
       "package": "com.kinderartsur.blinging",
       "adaptiveIcon": {
         "backgroundColor": "#063D32"
-      },
-      "softwareKeyboardLayoutMode": "resize"
+      }
     },
     "ios": {
       "bundleIdentifier": "com.kinderartsur.blinging",
       "supportsTablet": true
+    },
+    "plugins": [
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Дозволь Blinging вибрати фото профілю."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "defaultChannel": "default"
+        }
+      ],
+      [
+        "@config-plugins/react-native-webrtc",
+        {
+          "cameraPermission": "Дозволь Blinging доступ до камери для відеодзвінків.",
+          "microphonePermission": "Дозволь Blinging доступ до мікрофона для дзвінків."
+        }
+      ],
+      "expo-audio",
+      "expo-asset"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "edc2bc0e-19de-4ac1-81c1-06027a91f5e8"
+      }
+    },
+    "owner": "blinging",
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "enabled": true,
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0,
+      "useEmbeddedUpdate": true,
+      "url": "https://u.expo.dev/edc2bc0e-19de-4ac1-81c1-06027a91f5e8"
     }
   }
 }

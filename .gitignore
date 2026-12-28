@@ -3,3 +3,4 @@ dist/
 functions/node_modules/
 .firebase/
 .env*
+server/.env

@@ -41,11 +41,13 @@ BLINGING — нативний Android/iOS-застосунок на Expo + React
 APK ДЛЯ П'ЯТИ ТЕСТУВАЛЬНИКІВ:
 1. Встанови EAS CLI: npm install -g eas-cli
 2. Увійди у свій Expo account: eas login
-3. У налаштуваннях EAS додай ті самі EXPO_PUBLIC_FIREBASE_* змінні серед Environment Variables для профілю preview.
-4. Запусти: eas build --platform android --profile preview
-5. Після успішного завершення EAS надасть APK. Встановіть його на тестові Android-пристрої.
-6. Кожен тестувальник реєструється зі своїм тестовим email, паролем і унікальним @username.
-7. Щоб почати чат, відкрий «Пошук», введи точний @username іншого тестувальника та натисни «Написати повідомлення».
+3. У Expo Dashboard відкрий свій проєкт → Environment Variables і додай для середовища **preview** такі шість змінних: `EXPO_PUBLIC_FIREBASE_API_KEY`, `EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN`, `EXPO_PUBLIC_FIREBASE_PROJECT_ID`, `EXPO_PUBLIC_FIREBASE_STORAGE_BUCKET`, `EXPO_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`, `EXPO_PUBLIC_FIREBASE_APP_ID`.
+   Це публічна Firebase client-конфігурація, яка вшивається у клієнтський APK, а не секрети. Локальний `.env` самостійно не передається до EAS.
+4. Після додавання змінних створи нову preview APK збірку, щоб конфігурація потрапила в неї.
+5. Запусти: eas build --platform android --profile preview
+6. Після успішного завершення EAS надасть APK. Встановіть його на тестові Android-пристрої.
+7. Кожен тестувальник реєструється зі своїм тестовим email, паролем і унікальним @username.
+8. Щоб почати чат, відкрий «Пошук», введи точний @username іншого тестувальника та натисни «Написати повідомлення».
 
 ВАЖЛИВО:
 - Зараз реєстрація через email/password; не використовуйте особисті паролі від пошти.
